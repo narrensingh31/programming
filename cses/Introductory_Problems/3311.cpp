@@ -16,14 +16,16 @@ int main() {
 
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < m; ++j) {
-            vector<bool> k(4);
-            k[v[i][j] - 'A'] = 1;
-            if (i > 0) k[v[i - 1][j] - 'A'] = 1;
-            if (j > 0) k[v[i][j - 1] - 'A'] = 1;
-            for (int l = 0; l < 4; ++l) {
-                if (!k[l]) {
-                    v[i][j] = (char)(l + 'A');
-                }
+            if ((i + j) % 2 == 0) {
+                if (v[i][j] == 'A')
+                    v[i][j] = 'B';
+                else
+                    v[i][j] = 'A';
+            } else {
+                if (v[i][j] == 'C')
+                    v[i][j] = 'D';
+                else
+                    v[i][j] = 'C';
             }
         }
     }
