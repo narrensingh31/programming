@@ -19,7 +19,7 @@ int main() {
             int k = mi / 4;
             ans += 2*k;
             mx -= 4*k; 
-            mi -= 4*k;
+
             if(mx + mi >= 4) {
                 ans++;
             }
